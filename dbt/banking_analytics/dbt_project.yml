@@ -1,0 +1,22 @@
+name: 'banking_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'banking_analytics'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  banking_analytics:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table

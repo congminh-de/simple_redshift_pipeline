@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: stg_banking_transactions
+    description: "Raw -> staging, 1:1 với raw"

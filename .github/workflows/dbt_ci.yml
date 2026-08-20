@@ -1,0 +1,53 @@
+name: dbt CI (parse only, no Redshift connection)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dbt/**"
+      - ".github/workflows/dbt_ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "dbt/**"
+      - ".github/workflows/dbt_ci.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: dbt/banking_analytics
+
+jobs:
+  dbt-parse:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt/banking_analytics
+      DBT_REDSHIFT_HOST: ci-placeholder.invalid
+      DBT_REDSHIFT_PORT: "5439"
+      DBT_REDSHIFT_USER: ci_placeholder
+      DBT_REDSHIFT_PASSWORD: ci_placeholder
+      DBT_REDSHIFT_DBNAME: banking
+      DBT_REDSHIFT_SCHEMA: ci_unused
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install project
+        run: uv sync --locked
+
+      - name: Materialize profiles.yml
+        run: cp profiles.yml.template profiles.yml
+
+      - name: Install dbt packages
+        run: uv run dbt deps
+
+      - name: dbt parse
+        run: uv run dbt parse --target ci

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fct_banking_transactions
+    columns:
+      - name: transactionid
+        tests: [unique, not_null]
+
+  - name: customer_summary
+    description: "Dim table, grain 1 row/customerid, FK vào fct qua customerid"
+    columns:
+      - name: customerid
+        tests: [unique, not_null]
+      - name: risk_tier
+        tests:
+          - accepted_values:
+              values: ['Low Risk', 'Medium Risk', 'High Risk']
+      - name: rfm_segment
+        tests:
+          - accepted_values:
+              values: ['Core', 'Win-back', 'Standard', 'Emerging', 'Dormant']

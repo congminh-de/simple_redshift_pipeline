@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: int_customer_base
+    description: "Intermediate - grain 1 row/customerid, chưa test (test dồn về customer_summary)"
+  - name: int_customer_rfm
+    description: "Intermediate - thêm r/f/m score"
+  - name: int_customer_rfm_segment
+    description: "Intermediate - ma trận R x FM"
+  - name: int_customer_risk
+    description: "Intermediate - credit band + risk tier"

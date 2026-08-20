@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw_data
+    schema: raw_data
+    tables:
+      - name: banking_transactions
+        description: >
+          Nạp qua Dagster asset copy_raw_to_redshift, pattern stage-rồi-swap
+        config:
+          meta:
+            dagster:
+              asset_key: ["copy_raw_to_redshift"]
+          columns:
+            - name: customerid
+              tests: [not_null]
+            - name: transactiondate
+              tests: [not_null]
